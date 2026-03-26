@@ -1,11 +1,16 @@
 import streamlit as st
 import pandas as pd
-import joblib
+import pickle
 
-# Load model, scaler, and encoders
-model = joblib.load("svm_bank_model.pkl")
-scaler = joblib.load("scaler.pkl")
-encoders = joblib.load("encoders.pkl")  # dictionary of LabelEncoders
+# Load model, scaler, and encoders using pickle
+with open("svm_bank_model.pkl", "rb") as f:
+    model = pickle.load(f)
+
+with open("scaler.pkl", "rb") as f:
+    scaler = pickle.load(f)
+
+with open("encoders.pkl", "rb") as f:
+    encoders = pickle.load(f)
 
 st.title("Bank Subscription Prediction")
 
